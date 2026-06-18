@@ -1,0 +1,275 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#fff0f5;
+padding:15px;
+padding-bottom:100px;
+transition:.3s;
+}
+
+.container{
+max-width:550px;
+margin:auto;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:20px;
+margin-bottom:15px;
+box-shadow:0 4px 12px rgba(0,0,0,.1);
+animation:fade .4s;
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(15px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+h1{
+text-align:center;
+color:#ff4f87;
+margin-bottom:20px;
+}
+
+h2{
+color:#ff4f87;
+margin-bottom:15px;
+}
+
+h3{
+margin-top:10px;
+margin-bottom:10px;
+color:#ff4f87;
+}
+
+input,
+textarea,
+select{
+width:100%;
+padding:12px;
+border-radius:12px;
+border:1px solid #ddd;
+margin-top:10px;
+margin-bottom:10px;
+font-size:15px;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:12px;
+background:#ff4f87;
+color:white;
+font-size:15px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+opacity:.9;
+}
+
+.circlePanel{
+
+width:240px;
+height:240px;
+
+border-radius:50%;
+
+background:
+conic-gradient(
+#ff4f87 0deg,
+#ff79a8 220deg,
+#ffd1e0 360deg
+);
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+margin:auto;
+margin-top:15px;
+margin-bottom:15px;
+
+color:white;
+
+font-size:22px;
+font-weight:bold;
+
+box-shadow:
+0 0 30px rgba(255,79,135,.4);
+
+animation:don 2s infinite alternate;
+
+}
+
+@keyframes don{
+
+from{
+transform:scale(1);
+}
+
+to{
+transform:scale(1.03);
+}
+
+}
+
+.agriBarDis{
+
+width:100%;
+height:35px;
+background:#eee;
+border-radius:30px;
+overflow:hidden;
+margin-top:15px;
+
+}
+
+.agriBarIc{
+
+height:100%;
+transition:1s;
+
+}
+
+.kayitKart{
+
+background:white;
+padding:15px;
+border-radius:15px;
+margin-top:10px;
+
+box-shadow:
+0 2px 8px rgba(0,0,0,.08);
+
+}
+
+.silBtn{
+
+width:45px;
+float:right;
+background:#ff3b30;
+
+}
+
+.altMenu{
+
+position:fixed;
+
+left:0;
+right:0;
+bottom:0;
+
+display:flex;
+
+background:white;
+
+box-shadow:
+0 -3px 10px rgba(0,0,0,.15);
+
+}
+
+.altMenu button{
+
+margin:0;
+border-radius:0;
+font-size:24px;
+
+}
+
+#suSayac{
+
+font-size:24px;
+font-weight:bold;
+text-align:center;
+color:#2196f3;
+
+margin:15px 0;
+
+}
+
+#takvimBilgi p{
+
+background:#ffe5ef;
+padding:12px;
+border-radius:10px;
+margin-top:10px;
+
+}
+
+#istatistikBilgi p{
+
+background:#ffe5ef;
+padding:12px;
+border-radius:10px;
+margin-top:10px;
+
+}
+
+.dark{
+
+background:#121212;
+color:white;
+
+}
+
+.dark .card{
+
+background:#1f1f1f;
+color:white;
+
+}
+
+.dark input,
+.dark textarea,
+.dark select{
+
+background:#2a2a2a;
+color:white;
+border:1px solid #555;
+
+}
+
+.dark .kayitKart{
+
+background:#2a2a2a;
+
+}
+
+.dark .altMenu{
+
+background:#1f1f1f;
+
+}
+
+.dark #takvimBilgi p,
+.dark #istatistikBilgi p{
+
+background:#333;
+
+}
+
+.dark .circlePanel{
+
+box-shadow:
+0 0 35px rgba(255,79,135,.6);
+
+}

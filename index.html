@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🌸 Regl Takip</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#ff4f87">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+<div class="container">
+
+<!-- GİRİŞ -->
+
+<div id="girisEkrani">
+
+<div class="card">
+
+<h1>🌸 Regl Takip</h1>
+
+<input type="text" id="username" placeholder="Kullanıcı Adı">
+
+<input type="password" id="password" placeholder="Şifre">
+
+<button onclick="kayitOl()">Kayıt Ol</button>
+
+<button onclick="girisYap()">Giriş Yap</button>
+
+</div>
+
+</div>
+
+<!-- KAYIT -->
+
+<div id="kayitDetay" style="display:none;">
+
+<div class="card">
+
+<h2>Kayıt Ol</h2>
+
+<input type="number" id="yas" placeholder="Yaş">
+
+<input type="number" id="boy" placeholder="Boy (cm)">
+
+<input type="number" id="kilo" placeholder="Kilo (kg)">
+
+<button onclick="kayitTamamla()">
+Kaydı Tamamla
+</button>
+
+</div>
+
+</div>
+
+<!-- ANA PANEL -->
+
+<div id="anaPanel" style="display:none;">
+
+<!-- DÖNGÜ -->
+
+<div id="menuDongu">
+
+<div class="card">
+
+<h2>🌸 Döngü Takibi</h2>
+
+<input type="date" id="reglTarihi">
+
+<button onclick="reglKaydet()">
+Regl Tarihini Kaydet
+</button>
+
+<div id="yuvarlakPanel"></div>
+
+<div id="panelBilgi"></div>
+
+</div>
+
+<div class="card">
+
+<h2>💧 Su Takibi</h2>
+
+<div id="suSayac">0 / 8 Bardak</div>
+
+<button onclick="suEkle()">
+💧 +1 Bardak
+</button>
+
+<button onclick="suSifirla()">
+🔄 Sıfırla
+</button>
+
+</div>
+
+</div>
+
+<!-- AĞRI -->
+
+<div id="menuAgri" style="display:none;">
+
+<div class="card">
+
+<h2>💢 Ağrı Analizi</h2>
+
+<textarea
+id="belirti"
+placeholder="Belirtiler"></textarea>
+
+<select id="agri">
+
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+<option value="9">9</option>
+<option value="10">10</option>
+
+</select>
+
+<button onclick="agriKaydet()">
+Kaydet
+</button>
+
+<div id="agriBar"></div>
+
+<div id="oneriler"></div>
+
+<canvas id="agriGrafik"></canvas>
+
+</div>
+
+</div>
+
+<!-- GEÇMİŞ -->
+
+<div id="menuGecmis" style="display:none;">
+
+<div class="card">
+
+<h2>📖 Geçmiş</h2>
+
+<div id="gecmisListe"></div>
+
+<button onclick="tumKayitlariSil()">
+🗑️ Tüm Geçmişi Sil
+</button>
+
+</div>
+
+</div>
+
+<!-- PROFİL -->
+
+<div id="menuProfil" style="display:none;">
+
+<div class="card">
+
+<h2>👤 Profilim</h2>
+
+<div id="profilBilgi"></div>
+
+<input
+type="number"
+id="profilBoy"
+placeholder="Boy (cm)">
+
+<input
+type="number"
+id="profilKilo"
+placeholder="Kilo (kg)">
+
+<button onclick="bmiHesapla()">
+📊 BMI Hesapla
+</button>
+
+<div id="bmiSonuc"></div>
+
+<hr>
+
+<h3>🔒 Şifre Değiştir</h3>
+
+<input
+type="password"
+id="yeniSifre"
+placeholder="Yeni Şifre">
+
+<button onclick="sifreDegistir()">
+Şifreyi Güncelle
+</button>
+
+<hr>
+
+<button onclick="veriIndir()">
+📄 Verileri İndir
+</button>
+
+<button id="temaBtn">
+🌙 Tema Değiştir
+</button>
+
+<hr>
+
+<h3>📥 Veri İçe Aktar</h3>
+
+<input
+type="file"
+id="dosyaSec">
+
+<button onclick="veriYukle()">
+📥 Verileri Yükle
+</button>
+
+<hr>
+
+<button onclick="cikisYap()">
+🚪 Çıkış Yap
+</button>
+
+</div>
+
+</div>
+
+<!-- TAKVİM -->
+
+<div id="menuTakvim" style="display:none;">
+
+<div class="card">
+
+<h2>📅 Takvim</h2>
+
+<div id="takvimBilgi"></div>
+
+</div>
+
+</div>
+
+<!-- İSTATİSTİK -->
+
+<div id="menuIstatistik" style="display:none;">
+
+<div class="card">
+
+<h2>📊 İstatistikler</h2>
+
+<div id="istatistikBilgi"></div>
+
+</div>
+
+</div>
+
+<div class="altMenu">
+
+<button onclick="menuAc('menuDongu')">🌸</button>
+
+<button onclick="menuAc('menuAgri')">💢</button>
+
+<button onclick="menuAc('menuGecmis')">📖</button>
+
+<button onclick="menuAc('menuTakvim')">📅</button>
+
+<button onclick="menuAc('menuIstatistik')">📊</button>
+
+<button onclick="menuAc('menuProfil')">👤</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="app.js"></script>
+
+<script>
+
+if("serviceWorker" in navigator){
+
+navigator.serviceWorker.register(
+"./service-worker.js"
+);
+
+}
+
+</script>
+
+</body>
+</html>
